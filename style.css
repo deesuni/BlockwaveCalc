@@ -1,21 +1,45 @@
 :root {
-    --bg: var(--tg-theme-bg-color, #ffffff);
     --text: var(--tg-theme-text-color, #000000);
-    --secondary: var(--tg-theme-secondary-bg-color, #f1f1f1);
-    --button: var(--tg-theme-button-color, #2481cc);
-    --button-text: var(--tg-theme-button-text-color, #ffffff);
     --hint: var(--tg-theme-hint-color, #777777);
+
+    /* Main background */
+    --light3: #d7d7f4;
+    --dark3: #212178;
+
+    /* Card / active tab colours */
+    --light1: #b0b0e9;
+    --dark1: #3737c8;
+
+    --light2: #c4c4ef;
+    --dark2: #2c2ca0;
 }
+
+
+/* ========================= */
+/* GENERAL                   */
+/* ========================= */
 
 * {
     box-sizing: border-box;
 }
 
+html,
 body {
     margin: 0;
-    background: var(--bg);
-    color: var(--text);
+    padding: 0;
+    width: 100%;
+    min-height: 100%;
+
     font-family: Arial, sans-serif;
+}
+
+body {
+    background: var(--light3);
+    color: var(--text);
+}
+
+body[data-theme="dark"] {
+    background: var(--dark3);
 }
 
 .app {
@@ -25,17 +49,27 @@ body {
     padding: 16px;
 }
 
+
+/* ========================= */
+/* HEADER                    */
+/* ========================= */
+
 header {
     text-align: center;
     margin-bottom: 20px;
 }
 
 header h1 {
-    font-size: 22px;
     margin: 0;
+
+    font-size: 22px;
+    font-weight: 600;
 }
 
-/* TAB BAR */
+
+/* ========================= */
+/* TABS                      */
+/* ========================= */
 
 .tabs {
     display: flex;
@@ -45,11 +79,16 @@ header h1 {
 
 .tab {
     flex: 1;
+
     border: 0;
     border-radius: 10px;
+
     padding: 12px;
 
-    background: var(--secondary);
+    /*
+     * Inactive tab = light3/dark3
+     */
+    background: var(--light3);
     color: var(--text);
 
     font-size: 16px;
@@ -58,12 +97,27 @@ header h1 {
     cursor: pointer;
 }
 
-.tab.active {
-    background: var(--button);
-    color: var(--button-text);
+body[data-theme="dark"] .tab {
+    background: var(--dark3);
 }
 
-/* CONTENT */
+
+/*
+ * Active tab = light2/dark2
+ */
+
+.tab.active {
+    background: var(--light2);
+}
+
+body[data-theme="dark"] .tab.active {
+    background: var(--dark2);
+}
+
+
+/* ========================= */
+/* TAB CONTENT               */
+/* ========================= */
 
 .tab-content {
     display: none;
@@ -73,24 +127,234 @@ header h1 {
     display: block;
 }
 
-/* CARDS */
+
+/* ========================= */
+/* CARDS                     */
+/* ========================= */
 
 .card {
-    background: var(--secondary);
     border-radius: 14px;
-
     padding: 18px;
     margin-bottom: 14px;
 }
 
-.card h2 {
+
+/* ========================= */
+/* CARD 1                    */
+/* ========================= */
+
+.card1 {
+    background: var(--light1);
+}
+
+body[data-theme="dark"] .card1 {
+    background: var(--dark1);
+}
+
+
+/* ========================= */
+/* CARD 2                    */
+/* ========================= */
+
+.card2 {
+    background: var(--light2);
+}
+
+body[data-theme="dark"] .card2 {
+    background: var(--dark2);
+}
+
+
+/* ========================= */
+/* CARD 3                    */
+/* ========================= */
+
+.card3 {
+    background: var(--light2);
+}
+
+body[data-theme="dark"] .card3 {
+    background: var(--dark2);
+}
+
+
+/* ========================= */
+/* PROMPTS                   */
+/* ========================= */
+
+.prompt {
+    margin-bottom: 16px;
+}
+
+.prompt label {
+    display: block;
+
+    margin-bottom: 6px;
+
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.input-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.prompt input {
+    display: block;
+
+    width: 100%;
+
+    border: none;
+    border-radius: 9px;
+
+    padding: 11px 42px 11px 12px;
+
+    background: rgba(255, 255, 255, 0.9);
+    color: #000000;
+
+    font-size: 17px;
+    outline: none;
+}
+
+.prompt input:focus {
+    box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.7);
+}
+
+
+/* ========================= */
+/* REMOVE NUMBER SPINNERS    */
+/* ========================= */
+
+/* Chrome, Edge, Safari, Opera */
+
+.prompt input::-webkit-outer-spin-button,
+.prompt input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+
+/* Firefox */
+
+.prompt input[type="number"] {
+    -moz-appearance: textfield;
+    appearance: textfield;
+}
+
+
+/* ========================= */
+/* CLEAR BUTTON              */
+/* ========================= */
+
+.clear-button {
+    position: absolute;
+
+    top: 50%;
+    right: 8px;
+
+    transform: translateY(-50%);
+
+    width: 30px;
+    height: 30px;
+
+    padding: 0;
+
+    border: none;
+    border-radius: 7px;
+
+    background: transparent;
+    color: #555555;
+
+    font-size: 20px;
+    line-height: 30px;
+
+    cursor: pointer;
+
+    opacity: 0.7;
+}
+
+.clear-button:hover {
+    background: rgba(0, 0, 0, 0.08);
+    opacity: 1;
+}
+
+.clear-button:active {
+    background: rgba(0, 0, 0, 0.15);
+}
+
+
+/* ========================= */
+/* RESULTS                   */
+/* ========================= */
+
+.result {
+    margin-top: 4px;
+    margin-bottom: 16px;
+}
+
+.result:last-child {
+    margin-bottom: 0;
+}
+
+.result-label {
+    margin-bottom: 6px;
+
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.result-value {
+    font-size: 22px;
+    font-weight: 600;
+
+    word-break: break-word;
+}
+
+
+/* ========================= */
+/* TOTAL RETURNED ROW        */
+/* ========================= */
+
+.returned-row {
+    display: flex;
+
+    align-items: baseline;
+    justify-content: space-between;
+
+    width: 100%;
+}
+
+.result-percentage {
+    font-size: 18px;
+    font-weight: 600;
+
+    white-space: nowrap;
+}
+
+
+/* ========================= */
+/* CARD A                    */
+/* ========================= */
+
+.cardA {
+.cardA {
+    background: var(--light1);
+}
+
+body[data-theme="dark"] .cardA {
+    background: var(--dark1);
+}
+
+.cardA h2 {
     margin-top: 0;
     margin-bottom: 8px;
 
     font-size: 18px;
 }
 
-.card p {
+.cardA p {
     margin: 0;
+
     color: var(--hint);
 }

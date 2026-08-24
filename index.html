@@ -2,10 +2,13 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+
     <meta
         name="viewport"
-        content="width=device-width, initial-scale=1.0,
-                 maximum-scale=1.0, user-scalable=no"
+        content="width=device-width,
+                 initial-scale=1.0,
+                 maximum-scale=1.0,
+                 user-scalable=no"
     >
 
     <title>Trading Calculator</title>
@@ -23,6 +26,7 @@
             <h1>Trading Calculator</h1>
         </header>
 
+        <!-- TAB NAVIGATION -->
         <nav class="tabs">
             <button id="sell-tab" class="tab active">
                 Sell
@@ -33,33 +37,344 @@
             </button>
         </nav>
 
-        <!-- SELL -->
+
+        <!-- ========================= -->
+        <!-- SELL TAB                   -->
+        <!-- ========================= -->
+
         <main id="sell-content" class="tab-content active">
 
-            <section class="card">
-                <h2>Sell Card 1</h2>
-                <p>Content to be defined.</p>
+            <!-- CARD 1 -->
+            <section id="card1" class="card card1">
+
+                <div class="prompt">
+
+                    <label for="buyprompt">
+                        Purchased at
+                    </label>
+
+                    <div class="input-wrapper">
+
+                        <input
+                            id="buyprompt"
+                            name="buyprompt"
+                            type="number"
+                            inputmode="decimal"
+                            step="any"
+                            placeholder="0"
+                        >
+
+                        <button
+                            type="button"
+                            class="clear-button"
+                            data-target="buyprompt"
+                            aria-label="Clear Purchased at"
+                        >⌫</button>
+
+                    </div>
+
+                </div>
+
+
+                <div class="prompt">
+
+                    <label for="invprompt">
+                        Investment
+                    </label>
+
+                    <div class="input-wrapper">
+
+                        <input
+                            id="invprompt"
+                            name="invprompt"
+                            type="number"
+                            inputmode="decimal"
+                            step="any"
+                            placeholder="0"
+                        >
+
+                        <button
+                            type="button"
+                            class="clear-button"
+                            data-target="invprompt"
+                            aria-label="Clear Investment"
+                        >⌫</button>
+
+                    </div>
+
+                </div>
+
+
+                <div class="result">
+
+                    <div class="result-label">
+                        Asset amount
+                    </div>
+
+                    <div
+                        id="asset-amount"
+                        class="result-value"
+                    >0</div>
+
+                </div>
+
             </section>
 
-            <section class="card">
-                <h2>Sell Card 2</h2>
-                <p>Content to be defined.</p>
+
+            <!-- CARD 2 -->
+            <section id="card2" class="card card2">
+
+                <div class="prompt">
+
+                    <label for="gainprompt">
+                        Gain
+                    </label>
+
+                    <div class="input-wrapper">
+
+                        <input
+                            id="gainprompt"
+                            name="gainprompt"
+                            type="number"
+                            inputmode="decimal"
+                            step="any"
+                            placeholder="0"
+                        >
+
+                        <button
+                            type="button"
+                            class="clear-button"
+                            data-target="gainprompt"
+                            aria-label="Clear Gain"
+                        >⌫</button>
+
+                    </div>
+
+                </div>
+
+
+                <div class="result">
+
+                    <div class="result-label">
+                        Sell point
+                    </div>
+
+                    <div
+                        id="sell-point"
+                        class="result-value"
+                    >0</div>
+
+                </div>
+
+
+                <div class="result returned-result">
+
+                    <div class="result-label">
+                        Total returned amount
+                    </div>
+
+                    <div class="returned-row">
+
+                        <div
+                            id="total-returned"
+                            class="result-value"
+                        >0</div>
+
+                        <div
+                            id="gain-percentage"
+                            class="result-percentage"
+                        >0.00%</div>
+
+                    </div>
+
+                </div>
+
             </section>
 
-            <section class="card">
-                <h2>Sell Card 3</h2>
-                <p>Content to be defined.</p>
+
+            <!-- CARD 3 -->
+            <section id="card3" class="card card3">
+
+                <div class="prompt">
+
+                    <label for="sellprompt">
+                        Sell point
+                    </label>
+
+                    <div class="input-wrapper">
+
+                        <input
+                            id="sellprompt"
+                            name="sellprompt"
+                            type="number"
+                            inputmode="decimal"
+                            step="any"
+                            placeholder="0"
+                        >
+
+                        <button
+                            type="button"
+                            class="clear-button"
+                            data-target="sellprompt"
+                            aria-label="Clear Sell point"
+                        >⌫</button>
+
+                    </div>
+
+                </div>
+
+
+                <div class="result">
+
+                    <div class="result-label">
+                        Gain
+                    </div>
+
+                    <div
+                        id="card3-gain"
+                        class="result-value"
+                    >0</div>
+
+                </div>
+
+
+                <div class="result returned-result">
+
+                    <div class="result-label">
+                        Total returned amount
+                    </div>
+
+                    <div class="returned-row">
+
+                        <div
+                            id="card3-total-returned"
+                            class="result-value"
+                        >0</div>
+
+                        <div
+                            id="card3-gain-percentage"
+                            class="result-percentage"
+                        >0.00%</div>
+
+                    </div>
+
+                </div>
+
             </section>
 
         </main>
 
-        <!-- BUY -->
+
+        <!-- ========================= -->
+        <!-- BUY TAB                    -->
+        <!-- ========================= -->
+
         <main id="buy-content" class="tab-content">
 
-            <section class="card">
-                <h2>Buy Card</h2>
-                <p>Content to be defined.</p>
-            </section>
+            <!-- CARD A -->
+            <section id="cardA" class="card cardA">
+
+    <div class="prompt">
+
+        <label for="sellprompt2">
+            Sell point
+        </label>
+
+        <div class="input-wrapper">
+
+            <input
+                id="sellprompt2"
+                name="sellprompt2"
+                type="number"
+                inputmode="decimal"
+                step="any"
+                placeholder="0"
+            >
+
+            <button
+                type="button"
+                class="clear-button"
+                data-target="sellprompt2"
+                aria-label="Clear Sell point"
+            >⌫</button>
+
+        </div>
+
+    </div>
+
+
+    <div class="prompt">
+
+        <label for="invprompt2">
+            Investment
+        </label>
+
+        <div class="input-wrapper">
+
+            <input
+                id="invprompt2"
+                name="invprompt2"
+                type="number"
+                inputmode="decimal"
+                step="any"
+                placeholder="0"
+            >
+
+            <button
+                type="button"
+                class="clear-button"
+                data-target="invprompt2"
+                aria-label="Clear Investment"
+            >⌫</button>
+
+        </div>
+
+    </div>
+
+
+    <div class="prompt">
+
+        <label for="gainprompt2">
+            Gain
+        </label>
+
+        <div class="input-wrapper">
+
+            <input
+                id="gainprompt2"
+                name="gainprompt2"
+                type="number"
+                inputmode="decimal"
+                step="any"
+                placeholder="0"
+            >
+
+            <button
+                type="button"
+                class="clear-button"
+                data-target="gainprompt2"
+                aria-label="Clear Gain"
+            >⌫</button>
+
+        </div>
+
+    </div>
+
+
+    <div class="result">
+
+        <div class="result-label">
+            Buy at
+        </div>
+
+        <div
+            id="buy-at"
+            class="result-value"
+        >0</div>
+
+    </div>
+
+</section>
 
         </main>
 
