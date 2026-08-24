@@ -107,11 +107,11 @@ body[data-theme="dark"] .tab {
  */
 
 .tab.active {
-    background: var(--light2);
+    background: var(--light1);
 }
 
 body[data-theme="dark"] .tab.active {
-    background: var(--dark2);
+    background: var(--dark1);
 }
 
 
