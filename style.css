@@ -1,0 +1,96 @@
+:root {
+    --bg: var(--tg-theme-bg-color, #ffffff);
+    --text: var(--tg-theme-text-color, #000000);
+    --secondary: var(--tg-theme-secondary-bg-color, #f1f1f1);
+    --button: var(--tg-theme-button-color, #2481cc);
+    --button-text: var(--tg-theme-button-text-color, #ffffff);
+    --hint: var(--tg-theme-hint-color, #777777);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: Arial, sans-serif;
+}
+
+.app {
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 16px;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+header h1 {
+    font-size: 22px;
+    margin: 0;
+}
+
+/* TAB BAR */
+
+.tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.tab {
+    flex: 1;
+    border: 0;
+    border-radius: 10px;
+    padding: 12px;
+
+    background: var(--secondary);
+    color: var(--text);
+
+    font-size: 16px;
+    font-weight: 600;
+
+    cursor: pointer;
+}
+
+.tab.active {
+    background: var(--button);
+    color: var(--button-text);
+}
+
+/* CONTENT */
+
+.tab-content {
+    display: none;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+/* CARDS */
+
+.card {
+    background: var(--secondary);
+    border-radius: 14px;
+
+    padding: 18px;
+    margin-bottom: 14px;
+}
+
+.card h2 {
+    margin-top: 0;
+    margin-bottom: 8px;
+
+    font-size: 18px;
+}
+
+.card p {
+    margin: 0;
+    color: var(--hint);
+}
